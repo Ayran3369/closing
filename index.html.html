@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closing — Notes d'Appel</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e28;
+    --border: #252a38;
+    --accent: #4ade80;
+    --accent2: #38bdf8;
+    --accent3: #f59e0b;
+    --red: #f87171;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --muted2: #9ca3af;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 24px 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .header h1 span { color: var(--accent); }
+  .badge {
+    background: var(--accent);
+    color: #0d0f14;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* GRID LAYOUT */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .full { grid-column: 1 / -1; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .card.accent-green { border-left: 3px solid var(--accent); }
+  .card.accent-blue  { border-left: 3px solid var(--accent2); }
+  .card.accent-amber { border-left: 3px solid var(--accent3); }
+  .card.accent-red   { border-left: 3px solid var(--red); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-title .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  .card.accent-green .card-title { color: var(--accent); }
+  .card.accent-blue  .card-title { color: var(--accent2); }
+  .card.accent-amber .card-title { color: var(--accent3); }
+  .card.accent-red   .card-title { color: var(--red); }
+
+  /* STEPS */
+  .steps { list-style: none; }
+  .steps li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted2);
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-body strong {
+    display: block;
+    font-weight: 500;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .step-body span {
+    color: var(--muted2);
+    font-size: 12px;
+  }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted2);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* REPONSE BLOC */
+  .objection-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .obj-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .obj-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--red);
+    margin-bottom: 6px;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.3px;
+  }
+  .obj-response {
+    font-size: 12px;
+    color: var(--muted2);
+    line-height: 1.5;
+  }
+  .obj-response em {
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: var(--muted2);
+    align-items: flex-start;
+  }
+  .checklist li::before {
+    content: '◻';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* HIGHLIGHT QUOTE */
+  .quote {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 12.5px;
+    color: var(--accent);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* RULE BANNER */
+  .rule-banner {
+    background: linear-gradient(135deg, #0f2a1a 0%, #0a1e2e 100%);
+    border: 1px solid #1e3a26;
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .rule-banner p {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.2px;
+  }
+  .rule-banner span { color: var(--muted2); font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 12px; }
+
+  /* MINI SECTION */
+  .mini-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 4px 0 12px; }
+
+  /* R1 R2 */
+  .r-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .r-card {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+  .r-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .r1 .r-label { color: var(--accent2); }
+  .r2 .r-label { color: var(--accent); }
+  .r-sub { font-size: 11px; color: var(--muted2); }
+
+  /* OUTCOMES */
+  .outcomes { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .outcome {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .outcome.green { background: #14291c; color: var(--accent); border: 1px solid #1e4029; }
+  .outcome.blue  { background: #0e2030; color: var(--accent2); border: 1px solid #1a3348; }
+  .outcome.red   { background: #2a1414; color: var(--red); border: 1px solid #3d1e1e; }
+
+  @media print {
+    body { background: white; color: #111; padding: 10px; }
+    .card { background: #f9f9f9; border-color: #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Closing <span>Notes</span> — Vente Site Internet</h1>
+  <span class="badge">LIVE</span>
+</div>
+
+<!-- REGLE D'OR -->
+<div class="rule-banner">
+  <p>Ne jamais vendre pour vendre.</p>
+  <span>Vendre parce que tu es réellement convaincu que ta prestation va changer quelque chose dans la vie du prospect.</span>
+</div>
+
+<!-- ROW 1 : Tonalité + R1/R2 -->
+<div class="grid">
+
+  <div class="card accent-blue">
+    <div class="card-title"><span class="dot"></span> Tonalité</div>
+    <ul class="checklist">
+      <li>Chaleureux, humain, naturel — pas de ton radio</li>
+      <li>Varier le rythme et les intonations</li>
+      <li>Zéro monotonie</li>
+      <li>Se demander : <em style="color:var(--accent2); font-style:italic">"Est-ce que moi j'aurais envie d'écouter cette personne ?"</em></li>
+    </ul>
+  </div>
+
+  <div class="card accent-green">
+    <div class="card-title"><span class="dot"></span> Méthode R1 / R2</div>
+    <div class="r-grid">
+      <div class="r-card r1">
+        <div class="r-label">R1</div>
+        <div class="r-sub">Premier contact · Setting · Préqualification</div>
+      </div>
+      <div class="r-card r2">
+        <div class="r-label">R2</div>
+        <div class="r-sub">Closing Time · Décision ferme obligatoire</div>
+        <div class="outcomes">
+          <span class="outcome green">✓ Close</span>
+          <span class="outcome blue">↻ Follow-up</span>
+          <span class="outcome red">✕ No close</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ROW 2 : Structure appel (4 étapes) -->
+<div class="card accent-amber full" style="margin-bottom:12px">
+  <div class="card-title"><span class="dot"></span> Structure d'un appel — 4 étapes</div>
+  <ul class="steps">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Connexion <span style="color:var(--muted); font-size:11px">10–15 sec</span></strong>
+        <span>Briser la glace. Touche d'humour, "ça va ?". Créer un lien humain avant tout.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Découverte <span style="color:var(--muted); font-size:11px">la + longue</span></strong>
+        <span>Carte d'identité du prospect. Situation, blocages, projections, décisionnaire, historique (agences précédentes, pourquoi ça n'a pas matché).</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Pitch</strong>
+        <span>Présentation claire de la prestation. Les questions de découverte ont déjà gonflé la valeur perçue — le pitch ne fait que solidifier.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Closing</strong>
+        <span>Close direct ou R2. Ne jamais terminer sans une décision ou un prochain RDV fixé.</span>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- ROW 3 : Questions découverte + valeur -->
+<div class="grid">
+
+  <div class="card accent-blue">
+    <div class="card-title"><span class="dot"></span> Découverte — Questions clés</div>
+    <ul class="checklist">
+      <li>Comment tu te projettes dans 2 mois ? 6 mois ?</li>
+      <li>Comment tu te sentirais sans résultats dans X mois ?</li>
+      <li>Qu'est-ce qui t'a empêché d'avancer jusqu'ici ?</li>
+      <li>Tu as déjà fait appel à une agence ? Pourquoi ça n'a pas matché ?</li>
+      <li>Qui est le décisionnaire dans la boîte ? (ne pas mélanger foyer et boîte)</li>
+      <li>Qu'est-ce qui fait que tu passes le cap <em style="color:var(--accent2)">maintenant</em> ?</li>
+    </ul>
+  </div>
+
+  <div class="card accent-green">
+    <div class="card-title"><span class="dot"></span> Valeur perçue + Projection</div>
+    <ul class="checklist">
+      <li>À quel point un site changerait quelque chose pour ta boîte ?</li>
+      <li>À quel point ça changerait quelque chose pour toi ?</li>
+      <li>Coût de l'inaction : crédibilité, clients perdus, CA en moins</li>
+    </ul>
+    <div class="quote">"Si tu atteins 5 000 € / mois grâce à ça, la première chose que tu fais, c'est quoi ? Tu en parles à qui ?"</div>
+    <div class="mini-title" style="margin-top:8px">Métaphore</div>
+    <p style="font-size:12px; color:var(--muted2)">🎈 Questions = gonflent le ballon · Pitch = le blinde · Objections = l'aiguille</p>
+  </div>
+
+</div>
+
+<!-- ROW 4 : Art de la question + Follow-up -->
+<div class="grid">
+
+  <div class="card accent-amber">
+    <div class="card-title"><span class="dot"></span> Art de la Question</div>
+    <ul class="checklist">
+      <li>Toujours des <strong style="color:var(--text)">questions ouvertes</strong> (pas de réponse oui/non)</li>
+      <li>Écouter vraiment pour rebondir — entendre ≠ écouter</li>
+      <li>Plus il parle, plus tu as de cartes en main</li>
+      <li>Être convaincu pour être convaincant</li>
+    </ul>
+    <hr class="divider">
+    <div class="tags">
+      <span class="tag">❌ "Tu veux plus de clients ?"</span>
+      <span class="tag" style="color:var(--accent); border-color:#1e4029">✓ "Qu'est-ce qui t'empêche d'en avoir plus ?"</span>
+    </div>
+  </div>
+
+  <div class="card accent-blue">
+    <div class="card-title"><span class="dot"></span> Follow-up</div>
+    <ul class="checklist">
+      <li>Prospect qui veut mais ne peut pas encore (finances, timing, naissance…)</li>
+      <li>Toujours fixer un <strong style="color:var(--text)">prochain RDV</strong>, même si rien ne change</li>
+      <li>Suivre son cheminement dans le temps</li>
+      <li>Ne jamais lâcher sans date de rappel</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ROW 5 : Objections -->
+<div class="card accent-red full" style="margin-bottom:12px">
+  <div class="card-title"><span class="dot"></span> Les 3 Familles d'Objections</div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px">
+    <span class="outcome red">⏱ Temps</span>
+    <span class="outcome red">💸 Argent</span>
+    <span class="outcome red">🤝 Partenaire / Associé</span>
+  </div>
+
+  <div class="objection-grid">
+
+    <div class="obj-item">
+      <div class="obj-label">❓ "Qu'est-ce qui me garantit des résultats ?"</div>
+      <div class="obj-response"><em>"Quand tu as lancé ta boîte, tu avais une garantie ? Quand tu t'es marié, tu avais la garantie que ça durerait ? Pourtant tu t'es lancé."</em></div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-label">❓ "Je vais y réfléchir."</div>
+      <div class="obj-response">Creuser ce qui se cache derrière. <em>"Tout à l'heure tu voulais des résultats. Qu'est-ce qui amène des résultats : l'action ou la réflexion ?"</em><br><br>
+      → Action ? <em>"Quelle est la suite logique pour toi ?"</em><br>
+      → Réflexion ? <em>"Depuis combien de temps tu réfléchis déjà ?"</em></div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-label">❓ "Mon associé doit valider."</div>
+      <div class="obj-response">Logistique → proposer R2 avec l'associé.<br>Peur → <em>"Quelle info ton associé aurait en plus de ce qu'on a déjà vu ensemble ?"</em></div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-label">❓ "Je vais essayer de mon côté."</div>
+      <div class="obj-response"><em>"Très bien. Quelle est la première étape concrète que tu vas mettre en place ?"</em><br><br>Il ne sait pas → il se dépersuade lui-même.</div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-label">❓ "Je sais pas si j'y arriverai."</div>
+      <div class="obj-response"><em>"Si tu pensais vraiment ne pas y arriver, pourquoi tu n'as pas tout arrêté depuis le début ? Quelque chose en toi y croit encore."</em></div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-label">❓ "T'es là pour me closer."</div>
+      <div class="obj-response"><em>"Oui. Si je te close, je touche une commission. Toi tu gagnes quoi ? Clientèle, CA, sérénité. Qui est le plus grand gagnant entre nous deux ?"</em></div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
